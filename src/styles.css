@@ -384,3 +384,31 @@ a.list-item:hover { background: var(--surface-2); text-decoration: none; }
   .step.current span.t { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---- orders and rewards ---- */
+.badge.placed, .badge.due, .badge.requested { background: var(--warn-bg); color: var(--warn-fg); }
+.badge.placed::before, .badge.due::before, .badge.requested::before { background: var(--warn-dot); }
+.badge.confirmed, .badge.dispatched, .badge.approved { background: var(--primary-soft); color: var(--primary); }
+.badge.confirmed::before, .badge.dispatched::before, .badge.approved::before { background: var(--primary); }
+.badge.delivered, .badge.paid { background: var(--ok-bg); color: var(--ok-fg); }
+.badge.delivered::before, .badge.paid::before { background: var(--ok-dot); }
+.badge.overdue, .badge.rejected { background: var(--bad-bg); color: var(--bad-fg); }
+.badge.overdue::before, .badge.rejected::before { background: var(--bad-dot); }
+.badge.level-bronze { background: #f6e7dc; color: #7a4220; }
+.badge.level-gold { background: #fbf0cc; color: #7a5a06; }
+.badge.level-platinum { background: #e3eaf0; color: #3e5468; }
+.badge[class*='level-']::before { display: none; }
+.totals { margin-left: auto; width: min(100%, 320px); padding: 14px 18px; }
+.totals .kv.grand { font-weight: 650; font-size: 15px; }
+.steps-line { display: flex; flex-direction: column; gap: 0; }
+.steps-line > div { display: flex; gap: 10px; padding: 7px 0; align-items: baseline; }
+.steps-line i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); flex: none; transform: translateY(1px); }
+.steps-line .done i { background: var(--ok-dot); }
+.steps-line .bad i { background: var(--bad-dot); }
+.steps-line .t { flex: 1; }
+.meter { height: 8px; border-radius: 99px; background: var(--mute-bg); overflow: hidden; }
+.meter b { display: block; height: 100%; border-radius: 99px; background: var(--series-1); }
+.meter.warn b { background: var(--warn-dot); }
+.nav .count { margin-left: auto; font-size: 11.5px; background: #e5484d; color: #fff; border-radius: 99px; padding: 0 7px; font-weight: 600; }
+tr.rowlink { cursor: pointer; }
+tr.rowlink:hover td { background: var(--surface-2); }

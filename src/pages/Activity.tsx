@@ -41,6 +41,8 @@ export function ActivityPage() {
             <option value="dealer">Dealers</option>
             <option value="admin">Admins</option>
             <option value="price_list">Price lists</option>
+            <option value="order">Orders</option>
+            <option value="benefit">Benefits</option>
           </select>
           <select className="select" aria-label="Action" value={filters.action} onChange={set('action')}>
             <option value="">All actions</option>

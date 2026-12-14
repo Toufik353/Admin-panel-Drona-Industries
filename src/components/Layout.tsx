@@ -1,11 +1,14 @@
 import {
-  Activity, BarChart3, LayoutDashboard, LogOut, Menu as MenuIcon, Settings, ShieldCheck, Tags, UserPlus, Users,
+  Activity, Award, BarChart3, LayoutDashboard, LogOut, Menu as MenuIcon, Settings, ShieldCheck, ShoppingCart, Tags, UserPlus, Users,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { api } from '../lib/api';
 import { BRAND } from '../lib/constants';
 import { initials } from '../lib/format';
+import { useFetch } from '../lib/hooks';
+import type { OrderSummary } from '../lib/types';
 import { Button } from './ui';
 
 export function Brand() {
@@ -27,6 +30,8 @@ export function Layout() {
   const navigate = useNavigate();
 
   useEffect(() => setNavOpen(false), [location.pathname]);
+  // Counts of what is waiting for an admin, refreshed as they move around.
+  const work = useFetch(() => api<OrderSummary>('/admin/orders/summary'), [location.pathname]);
   // "Dealers" stays highlighted on profile and edit pages, but not on the add-dealer page.
   const dealersActive = location.pathname.startsWith('/dealers') && location.pathname !== '/dealers/new';
 
@@ -46,7 +51,9 @@ export function Layout() {
           <NavLink to="/dealers/new"><UserPlus /> Add new dealer</NavLink>
           <NavLink to="/activity"><Activity /> Dealer activity</NavLink>
           <div className="nav-label">Business</div>
+          <NavLink to="/orders"><ShoppingCart /> Orders {!!work.data?.toConfirm && <span className="count">{work.data.toConfirm}</span>}</NavLink>
           <NavLink to="/price-lists"><Tags /> Price lists</NavLink>
+          <NavLink to="/rewards"><Award /> Levels &amp; benefits {!!work.data?.benefitRequests && <span className="count">{work.data.benefitRequests}</span>}</NavLink>
           <NavLink to="/reports"><BarChart3 /> Reports &amp; analytics</NavLink>
           <div className="nav-label">Administration</div>
           {admin?.role === 'owner' && <NavLink to="/admin-users"><ShieldCheck /> Admin users</NavLink>}

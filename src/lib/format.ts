@@ -42,3 +42,11 @@ export function monthLabel(ym: string, withYear = false) {
 
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?';
+
+const money = (digits: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: digits, minimumFractionDigits: digits });
+const MONEY = money(0);
+const MONEY_PAISE = money(2);
+/** Rupees with Indian digit grouping, e.g. ₹2,00,000. */
+export const formatMoney = (n: number) => (Number.isInteger(n) ? MONEY : MONEY_PAISE).format(n);
+/** Rounded to the rupee, for headline figures. */
+export const formatRupees = (n: number) => MONEY.format(Math.round(n));

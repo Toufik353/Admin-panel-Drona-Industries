@@ -7,8 +7,10 @@ import { ToastProvider } from './components/ui';
 import { ActivityPage } from './pages/Activity';
 import { AdminUsersPage } from './pages/AdminUsers';
 import { DashboardPage } from './pages/Dashboard';
+import { OrderDetailPage, OrdersPage } from './pages/Orders';
 import { PriceListDetailPage, PriceListsPage } from './pages/PriceLists';
 import { ReportsPage } from './pages/Reports';
+import { RewardsPage } from './pages/Rewards';
 import { NotFoundPage, SettingsPage } from './pages/Settings';
 import { ForgotPasswordPage, LoginPage, SetPasswordPage, SetupPage } from './pages/auth/AuthPages';
 import { DealerEditPage } from './pages/dealers/DealerEdit';
@@ -40,6 +42,9 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="dealers/:id" element={<DealerProfilePage />} />
                 <Route path="dealers/:id/edit" element={<DealerEditPage />} />
                 <Route path="activity" element={<ActivityPage />} />
+                <Route path="orders" element={<OrdersPage />} />
+                <Route path="orders/:id" element={<OrderDetailPage />} />
+                <Route path="rewards" element={<RewardsPage />} />
                 <Route path="price-lists" element={<PriceListsPage />} />
                 <Route path="price-lists/:id" element={<PriceListDetailPage />} />
                 <Route path="reports" element={<ReportsPage />} />

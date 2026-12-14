@@ -78,3 +78,20 @@ export function passwordProblem(password: string): string | null {
   if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return 'Include at least one letter and one number.';
   return null;
 }
+
+export const ORDER_STATUS_LABEL = {
+  placed: 'Awaiting confirmation',
+  confirmed: 'Confirmed',
+  dispatched: 'Dispatched',
+  delivered: 'Delivered',
+  cancelled: 'Cancelled',
+} as const;
+export const ORDER_STATUSES = ['placed', 'confirmed', 'dispatched', 'delivered', 'cancelled'] as const;
+export const PAYMENT_METHOD_LABEL = {
+  upi: 'UPI',
+  credit: 'Dealer credit',
+  bank: 'Bank transfer',
+  cod: 'Cash / cheque on delivery',
+} as const;
+export const BENEFIT_KIND_LABEL = { gift: 'Gift', trip: 'Trip', voucher: 'Voucher' } as const;
+export const REQUEST_STATUS_LABEL = { requested: 'Requested', approved: 'Approved', delivered: 'Delivered', rejected: 'Rejected' } as const;

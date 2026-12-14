@@ -5,9 +5,9 @@ import { BarChart, HBars, LineChart } from '../components/charts';
 import { Card, DealerAvatar, EmptyState, ErrorState, PageHeader, Spinner, StatusBadge } from '../components/ui';
 import { api } from '../lib/api';
 import { STATUSES, STATUS_HELP, STATUS_LABEL } from '../lib/constants';
-import { formatDate, formatNumber, monthLabel, timeAgo } from '../lib/format';
+import { formatDate, formatNumber, formatRupees, monthLabel, timeAgo } from '../lib/format';
 import { useDocumentTitle, useFetch } from '../lib/hooks';
-import type { AuditEntry, Dealer, StatusCounts } from '../lib/types';
+import type { AuditEntry, Dealer, OrderSummary, StatusCounts } from '../lib/types';
 
 interface DashboardData {
   counts: StatusCounts;
@@ -26,6 +26,7 @@ export function DashboardPage() {
   useDocumentTitle('Dashboard');
   const { admin } = useAuth();
   const { data, error, loading, reload } = useFetch(() => api<DashboardData>('/admin/dashboard'), []);
+  const work = useFetch(() => api<OrderSummary>('/admin/orders/summary'), []);
 
   if (loading && !data) return <Spinner />;
   if (error && !data) return <ErrorState message={error} onRetry={reload} />;
@@ -55,6 +56,36 @@ export function DashboardPage() {
           </Link>
         ))}
       </div>
+
+      {work.data && (
+        <div className="grid cols-5" style={{ marginBottom: 16 }}>
+          <Link className="card stat" to="/orders?status=placed">
+            <div className="k"><i className="pending" /> Orders to confirm</div>
+            <div className="v num">{formatNumber(work.data.toConfirm)}</div>
+            <div className="d">Placed from the dealer app</div>
+          </Link>
+          <Link className="card stat" to="/orders?status=confirmed">
+            <div className="k"><i className="total" /> Ready to dispatch</div>
+            <div className="v num">{formatNumber(work.data.toDispatch)}</div>
+            <div className="d">{formatNumber(work.data.inTransit)} on the way</div>
+          </Link>
+          <Link className="card stat" to="/orders?payment=due">
+            <div className="k"><i className={work.data.paymentsOverdue ? 'suspended' : ''} /> Payments due</div>
+            <div className="v num">{formatRupees(work.data.amountDue)}</div>
+            <div className="d">{formatNumber(work.data.paymentsDue)} orders · {formatNumber(work.data.paymentsOverdue)} overdue</div>
+          </Link>
+          <Link className="card stat" to="/orders">
+            <div className="k"><i className="active" /> Orders this month</div>
+            <div className="v num">{formatRupees(work.data.salesThisMonth)}</div>
+            <div className="d">{formatNumber(work.data.ordersThisMonth)} orders, before tax</div>
+          </Link>
+          <Link className="card stat" to="/rewards">
+            <div className="k"><i className="pending" /> Benefit requests</div>
+            <div className="v num">{formatNumber(work.data.benefitRequests)}</div>
+            <div className="d">Waiting for a decision</div>
+          </Link>
+        </div>
+      )}
 
       {counts.total === 0 ? (
         <div className="card">

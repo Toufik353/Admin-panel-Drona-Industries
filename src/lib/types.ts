@@ -144,3 +144,101 @@ export interface PriceList extends PriceListSummary {
 export interface StatusCounts extends Record<DealerStatus, number> {
   total: number;
 }
+
+// ---- orders, levels and benefits (dealer app) ----
+export type OrderStatus = 'placed' | 'confirmed' | 'dispatched' | 'delivered' | 'cancelled';
+export type PaymentMethod = 'upi' | 'credit' | 'bank' | 'cod';
+export type PaymentStatus = 'due' | 'paid';
+
+export interface Order {
+  id: string;
+  orderNo: string;
+  status: OrderStatus;
+  priceListNumber: string | null;
+  subtotal: number;
+  gstPercent: number;
+  gstAmount: number;
+  total: number;
+  itemCount?: number;
+  quantity?: number;
+  payment: { method: PaymentMethod; status: PaymentStatus; dueOn: string | null; paidAt: string | null };
+  dispatchNote: string | null;
+  cancelReason: string | null;
+  placedAt: string;
+  confirmedAt: string | null;
+  dispatchedAt: string | null;
+  deliveredAt: string | null;
+  cancelledAt: string | null;
+  dealer: { id: string; businessName: string; dealerCode: string; city: string; state: string };
+}
+
+export interface OrderItem {
+  id: string;
+  code: string | null;
+  name: string;
+  sectionTitle: string;
+  packSize: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+}
+
+export interface Level {
+  key: string;
+  name: string;
+  nameHi: string;
+  position: number;
+  minPurchase: number;
+  dealerCount?: number;
+}
+
+export interface Standing {
+  purchases: number;
+  orderCount: number;
+  outstanding: number;
+  level: Level;
+  nextLevel: Level | null;
+  amountToNextLevel: number | null;
+  credit: { limit: number; used: number; available: number };
+}
+
+export interface OrderDetail {
+  order: Order & { items: OrderItem[]; allowedStatuses: OrderStatus[]; paymentNote: string | null };
+  dealer: {
+    fullName: string; mobile: string; email: string; address: string; pinCode: string; gstNumber: string | null;
+    level: Level; purchases: number; credit: Standing['credit'];
+  };
+}
+
+export type OrdersPage = Paged<Order> & { counts: Record<OrderStatus | 'all', number> };
+
+export interface OrderSummary {
+  toConfirm: number; toDispatch: number; inTransit: number; paymentsDue: number; amountDue: number;
+  paymentsOverdue: number; salesThisMonth: number; ordersThisMonth: number; benefitRequests: number;
+}
+
+export type BenefitKind = 'gift' | 'trip' | 'voucher';
+export interface Benefit {
+  id: string;
+  levelKey: string;
+  kind: BenefitKind;
+  title: string;
+  description: string | null;
+  titleHi: string | null;
+  descriptionHi: string | null;
+  isActive: boolean;
+  requestCount?: number;
+}
+
+export type RequestStatus = 'requested' | 'approved' | 'delivered' | 'rejected';
+export interface BenefitRequest {
+  id: string;
+  status: RequestStatus;
+  note: string | null;
+  requestedAt: string;
+  decidedAt: string | null;
+  deliveredAt: string | null;
+  handledByName: string | null;
+  benefit: { id: string; title: string; kind: BenefitKind; levelKey: string };
+  dealer: { id: string; businessName: string; dealerCode: string; mobile: string; city: string };
+}

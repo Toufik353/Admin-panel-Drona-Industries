@@ -13,6 +13,7 @@ import { formatBytes, formatDate, formatDateTime, timeAgo } from '../../lib/form
 import { useDocumentTitle, useFetch } from '../../lib/hooks';
 import type { AuditEntry, Credentials, Dealer, DealerDocument, DealerStatus, Paged } from '../../lib/types';
 import { StatusDialog } from './StatusDialog';
+import { DealerOrdersTab } from '../Orders';
 
 interface ProfileData {
   dealer: Dealer;
@@ -21,7 +22,7 @@ interface ProfileData {
   activeSessions: number;
 }
 
-type Tab = 'overview' | 'documents' | 'activity' | 'account';
+type Tab = 'overview' | 'orders' | 'documents' | 'activity' | 'account';
 
 export function DealerProfilePage() {
   const { id } = useParams();
@@ -92,7 +93,7 @@ export function DealerProfilePage() {
           <Button size="sm" icon={<ImagePlus />} onClick={() => photoInput.current?.click()}>{dealer.hasPhoto ? 'Change photo' : 'Add photo'}</Button>
         </div>
         <div className="tabs" role="tablist">
-          {([['overview', 'Overview'], ['documents', 'Documents'], ['activity', 'Activity'], ['account', 'Account & access']] as [Tab, string][]).map(([key, label]) => (
+          {([['overview', 'Overview'], ['orders', 'Orders & level'], ['documents', 'Documents'], ['activity', 'Activity'], ['account', 'Account & access']] as [Tab, string][]).map(([key, label]) => (
             <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)}>
               {label} {key === 'documents' && <span className="n">{profile.data?.documentCount}</span>}
             </button>
@@ -101,6 +102,7 @@ export function DealerProfilePage() {
       </div>
 
       {tab === 'overview' && <Overview dealer={dealer} />}
+      {tab === 'orders' && <DealerOrdersTab dealerId={dealer.id} />}
       {tab === 'documents' && <Documents dealer={dealer} onChange={profile.reload} />}
       {tab === 'activity' && <ActivityTab dealerId={dealer.id} />}
       {tab === 'account' && <Account data={profile.data} onChange={profile.reload} onStatus={setStatusTo} />}
